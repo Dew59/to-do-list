@@ -1,28 +1,34 @@
 let paradiv = document.getElementById("paradiv");
 let input = document.getElementById("inpt");
-let button = document.getElementById("button"); 
+let button = document.getElementById("button");
 
 button.addEventListener("click", () => {
-    let userInsert = input.value
+    if (!input.value.trim()) return alert("Input cannot be empty");
+    let userInsert = input.value;
     let p = document.createElement("p");
-    let img = document.createElement("img");
-    let imageSrc = img.setAttribute("src", "image/cancel icon3.jpg");
+    let span = document.createElement("span");
+    span.innerHTML = "❌";
+    span.classList.add("active");
     p.innerText = userInsert;
-    paradiv.appendChild(p)
-    p.appendChild(img);
+    p.appendChild(span);
+    paradiv.appendChild(p);
     input.value = "";
 
+
     p.addEventListener("click", () => {
-    p.style.textDecoration = "line-through";
-    p.style.color = "red"
-})
+        if (p.style.textDecoration === "line-through") {
+            p.style.textDecoration = "none";
+            p.style.color = "aliceblue"
+        } else {
+            p.style.textDecoration = "line-through";
+            p.style.color = "red";
+        }
+    });
 
-img.addEventListener("click", () => {
-    p.innerHTML = "";
-    img.src = "";
-})
-console.log(input2);
+    span.addEventListener("click", () => {
+        p.innerHTML = "";
+        span.innerHTML = "";
+    })
 });
-
 
 
